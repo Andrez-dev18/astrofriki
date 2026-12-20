@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta id="metaDescription" name="description" content="M30: un viaje interactivo por el cúmulo globular capturado por el telescopio Hubble. Explora la imagen, acerca y descubre sus estrellas.">
+  <meta id="themeColor" name="theme-color" content="#04050c">
+  <meta name="color-scheme" content="dark">
+  <title>M30 · Lecciones de una maestra estelar</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/hm-explorer.css">
+</head>
+<body>
+  <div class="space-bg" aria-hidden="true"></div>
+
+  <div id="photoWrap" class="photo-wrap">
+    <img id="photoPlate" class="photo-plate" src="assets/m30-screen.jpg" alt="Cúmulo globular Messier 30 visto por el telescopio Hubble: miles de estrellas azules en el núcleo y amarillas y naranjas alrededor." draggable="false" decoding="async">
+  </div>
+  <canvas id="spaceCanvas" class="space-canvas" aria-hidden="true"></canvas>
+
+  <section id="intro" class="intro" data-project="m30" aria-labelledby="introTitle">
+    <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+    <div class="intro__glow" aria-hidden="true"></div>
+    <div class="orbit" aria-hidden="true"><span class="orbit__dot"></span></div>
+
+    <div id="hmBackdrop" class="hm-backdrop" aria-hidden="true">
+      <span class="hm-backdrop__aura"></span>
+      <span class="hm-backdrop__star"></span>
+      <span class="hm-orbit hm-orbit--1"><i class="hm-planet"></i></span>
+      <span class="hm-orbit hm-orbit--2"><i class="hm-planet"></i></span>
+      <span class="hm-orbit hm-orbit--3"><i class="hm-planet"></i></span>
+      <span class="hm-backdrop__shade"></span>
+    </div>
+
+    <nav class="projects" aria-label="Proyectos">
+      <p class="projects__label">Elige un proyecto</p>
+      <div id="projectTabs" class="projects__list" role="tablist" aria-label="Proyectos disponibles"></div>
+    </nav>
+
+    <main id="introPanel" class="intro__content" role="tabpanel" aria-labelledby="project-tab-m30">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span id="introKicker">Hubble · Picture of the Month · 5 nov 2026</span></p>
+      <h1 id="introTitle" class="intro__title">M30</h1>
+      <p id="introSubtitle" class="intro__subtitle">Lecciones de una maestra estelar</p>
+      <p id="introLead" class="intro__lead">Un viaje interactivo por el último cúmulo de estrellas capturado por el telescopio Hubble: miles de soles azules y dorados a 27.500 años luz.</p>
+
+      <div class="intro__actions">
+        <button id="enterBtn" class="btn btn--primary" type="button">
+          <span id="enterBtnLabel">Entrar al cúmulo</span>
+          <svg class="btn__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p id="introNote" class="intro__note" hidden></p>
+      </div>
+
+      <dl id="introMeta" class="intro__meta">
+        <div><dt>Objeto</dt><dd>Messier 30 · NGC 7099</dd></div>
+        <div><dt>Distancia</dt><dd>27.500 años luz</dd></div>
+        <div><dt>Constelación</dt><dd>Capricornio</dd></div>
+        <div><dt>Edad</dt><dd>11.500–13.500 M de años</dd></div>
+      </dl>
+    </main>
+
+    <p id="introCredit" class="intro__credit">ESA/Hubble &amp; NASA, M. Libralato, G. Piotto, A. Sarajedini</p>
+  </section>
+
+  <section id="hmExplorer" class="hm-explorer" aria-label="Explorador 3D del sistema Tau Ceti" hidden>
+    <div id="hmStage" class="hm-stage" tabindex="0" role="application" aria-label="Escena 3D de Tau Ceti. Arrastra para orbitar, usa la rueda o la pinza para acercar y pulsa un planeta para abrir su ficha.">
+      <canvas id="hmCanvas" class="hm-canvas" aria-hidden="true"></canvas>
+      <div id="hmPetrovaVeil" class="hm-petrova-veil" aria-hidden="true"></div>
+      <div class="hm-vignette" aria-hidden="true"></div>
+      <div id="hmLabels" class="hm-labels" aria-hidden="true"></div>
+      <p id="hmHint" class="hm-hint is-hidden"></p>
+      <div id="hmFallback" class="hm-fallback" hidden>
+        <p class="hm-fallback__title">Escena 3D no disponible</p>
+        <p class="hm-fallback__text" data-fallback-msg>Este explorador necesita WebGL para mostrar la escena 3D.</p>
+      </div>
+    </div>
+
+    <div id="hmFade" class="hm-fade" aria-hidden="true"></div>
+
+    <header class="hud hud--top hm-hud">
+      <div class="brand hm-brand">
+        <span id="hmBrandMark" class="brand__mark">TC</span>
+        <span id="hmBrandText" class="brand__text">Tau Ceti<br><span>Adrian · Project Hail Mary</span></span>
+      </div>
+      <div class="controls hm-controls" role="group" aria-label="Controles de la vista">
+        <button id="hmBackTop" class="hm-back" type="button" aria-label="Volver a la portada" title="Volver a la portada (Esc)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span>Volver</span>
+        </button>
+        <span class="controls__sep" aria-hidden="true"></span>
+        <button id="hmZoomOut" class="ctrl" type="button" aria-label="Alejar" title="Alejar (−)">−</button>
+        <span id="hmZoomLabel" class="zoom-label hm-zoom" aria-label="Nivel de zoom">100%</span>
+        <button id="hmZoomIn" class="ctrl" type="button" aria-label="Acercar" title="Acercar (+)">+</button>
+        <button id="hmReset" class="ctrl" type="button" aria-label="Restablecer vista" title="Restablecer vista (0)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+        <button id="hmPause" class="ctrl" type="button" aria-label="Pausar órbitas" aria-pressed="false" title="Pausar órbitas (Espacio)">
+          <svg id="hmPauseIcon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></svg>
+          <svg id="hmPlayIcon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true" hidden><path d="M8 5.2v13.6L19 12z"/></svg>
+        </button>
+        <button id="hmPetrova" class="ctrl hm-petrova-btn" type="button" aria-label="Activar línea Petrova" aria-pressed="false" title="Línea Petrova (L)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 15.5c2.6-5.5 5.2 4.4 7.8-1.2s5.2 4.4 7.8-1.2c.9-1.9 1.8-2.2 3.4-1.4"/><circle cx="6" cy="8.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="12.2" cy="5.5" r=".9" fill="currentColor" stroke="none"/><circle cx="17.4" cy="9" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span class="hm-petrova-btn__text">Petrova</span>
+        </button>
+        <button id="hmAudio" class="ctrl hm-audio-btn" type="button" aria-label="Silenciar música" aria-pressed="true" title="Silenciar música (M)">
+          <svg id="hmAudioOnIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-3.5v12L7 14.5H4z"/><path d="M15 9a4.2 4.2 0 0 1 0 6"/><path d="M17.6 6.6a8 8 0 0 1 0 10.8"/></svg>
+          <svg id="hmAudioOffIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M4 9.5h3l4.5-3.5v12L7 14.5H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
+        </button>
+        <button id="hmGift" class="ctrl hm-gift-btn" type="button" aria-label="Abrir regalo" aria-haspopup="dialog" title="Regalo" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1.6"/><path d="M3.5 7.5h17V10h-17z"/><path d="M12 7.5V20"/><path d="M12 7.5C11 5.2 9.8 3.8 8.4 4c-1.2.2-1.5 1.8 0 2.6.9.5 2.3.9 3.6.9z"/><path d="M12 7.5c1-2.3 2.2-3.7 3.6-3.5 1.2.2 1.5 1.8 0 2.6-.9.5-2.3.9-3.6.9z"/></svg>
+        </button>
+        <button id="hmInfo" class="ctrl" type="button" aria-label="Sobre esta escena" title="Sobre esta escena (I)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="hm-dock" aria-label="Sistemas y cuerpos">
+      <div id="hmSystemTabs" class="hm-systems" role="tablist" aria-label="Elegir sistema"></div>
+      <p class="hm-dock__label">Cuerpos del sistema</p>
+      <div id="hmBodyList" class="hm-dock__list" role="group" aria-label="Seleccionar cuerpo"></div>
+    </nav>
+
+    <button id="hmShowCard" class="hm-show-card" type="button" hidden>
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M14 4v16"/><path d="M6.5 9h4M6.5 12h4"/></svg>
+      <span id="hmShowCardLabel">Mostrar ficha</span>
+    </button>
+
+    <footer class="hud hud--bottom hm-footer">
+      <p id="hmFooterCredit" class="credit">Adrian (Tau Ceti e) · Recreación procedural · Sin imágenes de la película</p>
+    </footer>
+
+    <aside id="hmPanel" class="panel hm-panel" aria-labelledby="hmPanelTitle" aria-hidden="true" tabindex="-1">
+      <div class="panel__inner">
+        <button id="hmPanelClose" class="panel__close" type="button" aria-label="Ocultar ficha" title="Ocultar ficha (Esc)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <p id="hmPanelKicker" class="panel__kicker"></p>
+        <h2 id="hmPanelTitle" class="panel__title"></h2>
+        <p id="hmPanelLead" class="panel__lead"></p>
+        <div id="hmPanelBody" class="panel__body"></div>
+        <div id="hmPanelSpoiler" class="hm-spoiler" hidden>
+          <button id="hmSpoilerBtn" class="hm-spoiler__toggle" type="button" aria-expanded="false" aria-controls="hmSpoilerBody">
+            <span id="hmSpoilerBtnLabel">Mostrar spoilers de la película</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="hmSpoilerBody" class="hm-spoiler__body" hidden>
+            <h3 id="hmSpoilerTitle" class="hm-spoiler__title"></h3>
+            <div id="hmSpoilerText" class="hm-spoiler__text"></div>
+            <h4 id="hmSpoilerExtraTitle" class="hm-spoiler__subtitle"></h4>
+            <ul id="hmSpoilerExtra" class="hm-spoiler__list"></ul>
+          </div>
+        </div>
+        <dl id="hmPanelFacts" class="panel__facts"></dl>
+        <div id="hmPanelLinks" class="panel__links" hidden></div>
+      </div>
+    </aside>
+
+    <div id="hmGiftModal" class="hm-gift-modal" hidden>
+      <div id="hmGiftBackdrop" class="hm-gift-modal__backdrop" aria-hidden="true"></div>
+      <div id="hmGiftDialog" class="hm-gift-modal__dialog" role="dialog" aria-modal="true" aria-label="Regalo">
+        <button id="hmGiftClose" class="hm-gift-modal__close" type="button" aria-label="Cerrar regalo" title="Cerrar regalo (Esc)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div id="hmGiftBody" class="hm-gift-modal__body"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="explorer" class="explorer" hidden aria-label="Explorador de la imagen M30">
+    <div id="stage" class="stage" tabindex="0" role="application" aria-label="Imagen de M30. Arrastra para desplazarte, usa la rueda o la pinza para acercar. Con el teclado, mueve con las flechas y acerca con más y menos.">
+      <div id="world" class="world">
+        <img id="hubbleImage" class="world__image" src="assets/m30-screen.jpg" alt="Cúmulo globular Messier 30 visto por el telescopio Hubble: miles de estrellas azules en el núcleo y amarillas y naranjas alrededor." draggable="false" decoding="async">
+        <div id="hotspotLayer" class="hotspot-layer"></div>
+      </div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="hint" class="hint" aria-hidden="true">
+        <span>Arrastra para explorar</span><span>·</span><span>Rueda o pinza para acercar</span><span>·</span><span>Pulsa los puntos</span>
+      </div>
+    </div>
+
+    <header class="hud hud--top">
+      <div class="brand">
+        <span class="brand__mark">M30</span>
+        <span class="brand__text">Cúmulo globular<br><span>Hubble · NGC 7099</span></span>
+      </div>
+      <div class="controls" role="group" aria-label="Controles de la vista">
+        <button id="m30BackTop" class="hm-back" type="button" aria-label="Volver a la portada" title="Volver a la portada (Esc)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span>Volver</span>
+        </button>
+        <span class="controls__sep" aria-hidden="true"></span>
+        <button id="zoomOutBtn" class="ctrl" type="button" aria-label="Alejar" title="Alejar (−)">−</button>
+        <span id="zoomLabel" class="zoom-label" aria-label="Nivel de zoom">100%</span>
+        <button id="zoomInBtn" class="ctrl" type="button" aria-label="Acercar" title="Acercar (+)">+</button>
+        <span class="controls__sep" aria-hidden="true"></span>
+        <button id="resetBtn" class="ctrl" type="button" aria-label="Restablecer vista" title="Restablecer vista (0)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+        <button id="observeBtn" class="ctrl" type="button" aria-label="Modo observación: ocultar la interfaz" aria-pressed="false" title="Modo observación (H)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        </button>
+        <button id="infoBtn" class="ctrl" type="button" aria-label="Sobre esta imagen" title="Sobre esta imagen (I)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".7" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <footer class="hud hud--bottom">
+      <p class="credit">ESA/Hubble &amp; NASA, M. Libralato, G. Piotto, A. Sarajedini · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
+    </footer>
+
+    <button id="exitObserveBtn" class="exit-observe" type="button" aria-label="Salir del modo observación">
+      <span>Salir</span><kbd>Esc</kbd>
+    </button>
+
+    <aside id="panel" class="panel" aria-labelledby="panelTitle" aria-hidden="true" tabindex="-1">
+      <div class="panel__inner">
+        <button id="panelCloseBtn" class="panel__close" type="button" aria-label="Cerrar ficha">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <p id="panelKicker" class="panel__kicker"></p>
+        <h2 id="panelTitle" class="panel__title"></h2>
+        <p id="panelLead" class="panel__lead"></p>
+        <div id="panelBody" class="panel__body"></div>
+        <dl id="panelFacts" class="panel__facts"></dl>
+        <div id="panelLinks" class="panel__links"></div>
+      </div>
+    </aside>
+  </div>
+
+  <noscript>
+    <p class="noscript">Esta experiencia necesita JavaScript para explorar los proyectos.</p>
+  </noscript>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/hm-data.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/m30-stars.js" defer></script>
+  <script src="js/hm-shaders.js" defer></script>
+  <script src="js/hm-ship.js" defer></script>
+  <script src="js/hm-engine.js" defer></script>
+  <script src="js/hm-audio.js" defer></script>
+  <script src="js/hm-rocky.js" defer></script>
+  <script src="js/hm-explorer.js" defer></script>
+  <script src="js/engine3d.js" defer></script>
+  <script src="js/explorer3d.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
